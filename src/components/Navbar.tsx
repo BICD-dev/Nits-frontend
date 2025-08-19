@@ -1,8 +1,11 @@
 import { Menu, X } from "lucide-react";
 import { useState } from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 
 const Navbar = () => {
+  // make changes to the navar if we are on the contact page
+  const location = useLocation();
+  const isContactPage = location.pathname.match("/contact");
   const [isOpen, setIsOpen] = useState<boolean>(false);
   // toogle the sidebar
   const toggleSidebar = () => setIsOpen(!isOpen);
@@ -67,11 +70,11 @@ const Navbar = () => {
 
       {/* Mobile Sidebar */}
       <div
-        className={`fixed top-0 left-0 h-full w-[70%] bg-gray-900 p-6 transform transition-transform duration-300 z-50 ${
+        className={`fixed top-0 left-0 h-full w-[70%] bg-gray-900 pt-[10rem] p-6 transform transition-transform duration-300 z-50 ${
           isOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
-        <nav className="font-semibold text-white list-none flex flex-col gap-6 ">
+        <nav className="font-semibold text-white list-none flex flex-col gap-6 z- ">
             <Link
             to="/"
             onClick={toggleSidebar}
@@ -101,6 +104,12 @@ const Navbar = () => {
             </Link>
         </nav>
       </div>
+      {isOpen && (
+        <div
+          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-30"
+          onClick={toggleSidebar}
+        ></div>
+      )}
     </div>
   );
 };
