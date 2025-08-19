@@ -42,8 +42,8 @@ A secure, privacy-first anonymous messaging platform built with Next.js and mode
 
 1. Clone the repository
 ```bash
-git clone https://github.com/yourusername/anonymous-messenger.git
-cd anonymous-messenger
+git clone https://github.com/yourusername/Nits-frontend.git
+cd Nits-frontend
 ```
 
 2. Install dependencies
@@ -57,13 +57,13 @@ cp .env.example .env.local
 ```
 
 4. Configure your `.env.local`:
-```env
+<!-- ```env
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 DATABASE_URL=postgresql://username:password@localhost:5432/anonymous_db
 REDIS_URL=redis://localhost:6379
 ENCRYPTION_KEY=your-secret-encryption-key
 RATE_LIMIT_MAX=100
-```
+``` -->
 
 5. Run database migrations
 ```bash
@@ -119,7 +119,7 @@ We welcome contributions! Please follow these steps:
 - Write tests for new features
 - Update documentation as needed
 - Ensure all tests pass before submitting
-
+<!-- 
 ## 📖 API Documentation
 
 ### WebSocket Events
@@ -146,7 +146,7 @@ socket.on('new-message', (data) => {
 - `GET /api/rooms` - Get list of public rooms
 - `POST /api/rooms` - Create a new room
 - `GET /api/rooms/[id]/messages` - Get recent messages (last 50)
-
+ -->
 ## 🔒 Security Considerations
 
 - All messages are encrypted using AES-256
